@@ -9,6 +9,23 @@ from dotenv import load_dotenv
 # Create the app
 app = Flask(__name__)
 
+cats = [
+    {
+        "id": 13,
+        "name": "Ryder"
+    },
+    {
+        "id": 7,
+        "name": "Ben"
+    },
+    {
+        "id": 2,
+        "name": "Cash King"
+    },
+]
+
+def get_cat(id):
+    return next((item for item in cats if item["id"] == id), None)
 
 #===========================================================
 # App Routes Handlers
@@ -19,7 +36,35 @@ app = Flask(__name__)
 #-----------------------------------------------------------
 @app.get("/")
 def show_welcome():
-    return "Hello!"
+    return render_template("pages/home.jinja")
+
+#-----------------------------------------------------------
+# Demo
+#-----------------------------------------------------------
+@app.get("/demo")
+def show_demo():
+    return render_template("pages/demo.jinja")
+
+#-----------------------------------------------------------
+# Matching an ID
+#-----------------------------------------------------------
+@app.get("/thing/<int:id>")
+def show_message_with_id(id):
+    print("Found ID: {id}")
+
+    if cat:
+        return render_template("pages/id.jinja", id=id)
+    else:
+        abort(404)
+        
+
+#-----------------------------------------------------------
+# Lists of data
+#-----------------------------------------------------------
+@app.get("/cats")
+def show_message_with_list():
+    
+    return render_template("pages/cats.jinja", cats=cats)
 
 
 #===========================================================

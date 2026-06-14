@@ -1,0 +1,17 @@
+{% extends "pages/_base.jinja" %}
+
+{% block content %}
+
+<h1>List of cats</h1>
+
+<p>This is a list of cats</p>
+
+<ul>
+    {% for cat in cats %}
+
+    <li>{{ cat.name}} has id {{cat.id}}</li>
+
+    {%endfor%}
+</ul>
+
+{%endblock%}
