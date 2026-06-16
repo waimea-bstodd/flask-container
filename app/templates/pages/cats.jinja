@@ -2,16 +2,24 @@
 
 {% block content %}
 
-<h1>List of cats</h1>
+<h1>list of cats</h1>
 
-<p>This is a list of cats</p>
+<p>the list below comes from data passed in... </p>
 
 <ul>
+
     {% for cat in cats %}
 
-    <li>{{ cat.name}} has id {{cat.id}}</li>
+    <li>
+        {{ cat.name }} has id {{ cat.id }}
+        <a href="/cat/{{ cat.id }}">profile</a>
+        
+    </li>
 
-    {%endfor%}
+    {% endfor %}
+
 </ul>
 
-{%endblock%}
+
+
+{% endblock %}
